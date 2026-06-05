@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>123Unblocked — Free Games</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #64748b;
+    --accent: #2563eb;
+    --ad: #f8fafc;
+  }
+  body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+  /* ── HEADER ── */
+  header { background: #0f172a; color: #fff; padding: 0 24px; height: 56px; display: flex; align-items: center; gap: 20px; position: sticky; top: 0; z-index: 50; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+  .logo { font-size: 1.25rem; font-weight: 800; color: #fff; text-decoration: none; white-space: nowrap; }
+  .logo span { color: #f59e0b; }
+  .search-wrap { flex: 1; max-width: 400px; }
+  .search-wrap input { width: 100%; padding: 7px 14px; border-radius: 8px; border: none; background: #1e293b; color: #e2e8f0; font-size: .88rem; outline: none; transition: background .2s; }
+  .search-wrap input::placeholder { color: #64748b; }
+  .search-wrap input:focus { background: #334155; }
+  .nav-links { margin-left: auto; display: flex; gap: 2px; }
+  .nav-links a { color: #94a3b8; text-decoration: none; font-size: .82rem; padding: 6px 10px; border-radius: 6px; transition: all .15s; }
+  .nav-links a:hover { color: #fff; background: #1e293b; }
+
+  /* ── ADS ── */
+  .ad-slot { background: var(--ad); border: 1px solid var(--border); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; }
+  .ad-top { max-width: 1200px; margin: 16px auto; padding: 0 20px; }
+  .ad-top .ad-slot { height: 90px; }
+  .ad-mid { margin: 24px 0; }
+  .ad-mid .ad-slot { height: 90px; }
+
+  /* ── LAYOUT ── */
+  .page { max-width: 1200px; margin: 0 auto; padding: 0 20px 60px; display: grid; grid-template-columns: 220px 1fr 260px; gap: 24px; }
+
+  /* ── SIDEBAR ── */
+  .sidebar { padding-top: 8px; }
+  .sidebar-box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  .sidebar-box h3 { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin-bottom: 10px; }
+  .cat-list { list-style: none; }
+  .cat-list li a { display: flex; align-items: center; gap: 8px; padding: 7px 8px; border-radius: 8px; font-size: .85rem; color: var(--text); text-decoration: none; cursor: pointer; transition: background .12s; }
+  .cat-list li a:hover, .cat-list li a.active { background: #eff6ff; color: var(--accent); }
+  .cat-list li a .cnt { margin-left: auto; background: var(--bg); border-radius: 999px; padding: 1px 8px; font-size: .72rem; color: var(--muted); }
+  .cat-list li a.active .cnt { background: #dbeafe; color: var(--accent); }
+  .ad-sb .ad-slot { height: 250px; }
+
+  /* ── MAIN ── */
+  .main { padding-top: 8px; min-width: 0; }
+  .section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .section-head h2 { font-size: 1rem; font-weight: 700; }
+  .filter-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .pill { padding: 5px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); font-size: .78rem; cursor: pointer; transition: all .12s; }
+  .pill:hover, .pill.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  /* ── GAME CARDS ── */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; margin-bottom: 24px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; text-decoration: none; color: inherit; display: block; transition: transform .18s, box-shadow .18s; }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,.1); }
+  .thumb { width: 100%; aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+  .emoji { font-size: 3rem; position: relative; z-index: 1; transition: transform .18s; }
+  .card:hover .emoji { transform: scale(1.15); }
+  .play-overlay { position: absolute; inset: 0; background: rgba(0,0,0,.5); display: flex; align-items: center; justify-content: center; color: #fff; font-size: .78rem; font-weight: 700; letter-spacing: .1em; opacity: 0; transition: opacity .18s; z-index: 2; }
+  .card:hover .play-overlay { opacity: 1; }
+  .info { padding: 10px 12px 12px; }
+  .top-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+  .title { font-size: .85rem; font-weight: 700; }
+  .cat { font-size: .65rem; background: #eff6ff; color: var(--accent); border-radius: 4px; padding: 2px 7px; font-weight: 600; }
+  .desc { font-size: .75rem; color: var(--muted); line-height: 1.4; }
+  .hidden { display: none !important; }
+
+  /* ── RIGHT RAIL ── */
+  .rail { padding-top: 8px; }
+  .rail-box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  .rail-box h3 { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin-bottom: 12px; }
+  .popular-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .popular-list li { display: flex; align-items: center; gap: 10px; cursor: pointer; padding: 4px 6px; border-radius: 8px; transition: background .12s; }
+  .popular-list li:hover { background: var(--bg); }
+  .pop-rank { font-size: .78rem; font-weight: 800; color: var(--accent); width: 18px; }
+  .pop-thumb { width: 40px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; flex-shrink: 0; }
+  .pop-info .pop-title { font-size: .82rem; font-weight: 600; }
+  .pop-info .pop-cat { font-size: .7rem; color: var(--muted); }
+  .ad-rail .ad-slot { height: 250px; margin-bottom: 16px; }
+  .ad-rail2 .ad-slot { height: 600px; }
+
+  /* ── FOOTER ── */
+  footer { background: #0f172a; color: #94a3b8; margin-top: 16px; }
+  .footer-ad { max-width: 1200px; margin: 0 auto; padding: 16px 20px 0; }
+  .footer-ad .ad-slot { height: 90px; border-color: #1e293b; }
+  .footer-inner { max-width: 1200px; margin: 0 auto; padding: 32px 20px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+  .footer-col h4 { font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; color: #e2e8f0; margin-bottom: 12px; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .footer-col ul li a { color: #64748b; font-size: .82rem; text-decoration: none; transition: color .12s; }
+  .footer-col ul li a:hover { color: #e2e8f0; }
+  .footer-bottom { max-width: 1200px; margin: 0 auto; padding: 16px 20px; border-top: 1px solid #1e293b; display: flex; justify-content: space-between; font-size: .75rem; color: #475569; }
+
+  /* ── MODAL ── */
+  .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,.75); z-index: 200; display: none; align-items: center; justify-content: center; }
+  .modal-bg.open { display: flex; }
+  .modal { background: #fff; border-radius: 16px; width: min(900px, 96vw); max-height: 92vh; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 24px 60px rgba(0,0,0,.4); }
+  .modal-head { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--border); }
+  .modal-head .micon { font-size: 1.6rem; }
+  .modal-head h2 { font-size: 1rem; font-weight: 700; flex: 1; }
+  .modal-head .msub { font-size: .75rem; color: var(--muted); }
+  .modal-close { background: #f1f5f9; border: none; border-radius: 8px; width: 32px; height: 32px; font-size: 1rem; cursor: pointer; transition: background .12s; }
+  .modal-close:hover { background: #fee2e2; color: #dc2626; }
+  .modal-ad { padding: 6px 18px; border-bottom: 1px solid var(--border); }
+  .modal-ad .ad-slot { height: 60px; }
+  .modal-frame { flex: 1; min-height: 440px; position: relative; background: #000; }
+  .modal-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
+  .modal-foot { padding: 10px 18px; border-top: 1px solid var(--border); display: flex; align-items: center; gap: 10px; }
+  .modal-foot .open-btn { background: var(--accent); color: #fff; border: none; border-radius: 8px; padding: 7px 16px; font-size: .82rem; font-weight: 600; cursor: pointer; transition: background .15s; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+  .modal-foot .open-btn:hover { background: #1d4ed8; }
+  .modal-foot .like-group { margin-left: auto; display: flex; gap: 6px; }
+  .modal-foot .like-btn { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 6px 12px; font-size: .8rem; cursor: pointer; transition: all .12s; }
+  .modal-foot .like-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  @media (max-width: 1000px) { .page { grid-template-columns: 200px 1fr; } .rail { display: none; } }
+  @media (max-width: 640px) { .page { grid-template-columns: 1fr; } .sidebar { display: none; } }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#">123<span>Unblocked</span></a>
+  <div class="search-wrap"><input type="text" id="q" placeholder="Search games…" autocomplete="off"></div>
+  <nav class="nav-links"><a href="#">Home</a><a href="#">New</a><a href="#">Popular</a></nav>
+</header>
+
+<div class="ad-top"><div class="ad-slot">Advertisement — 728×90</div></div>
+
+<div class="page">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-box">
+      <h3>Categories</h3>
+      <ul class="cat-list" id="catList">
+        <li><a href="#" class="active" data-cat="all">🎮 All Games <span class="cnt">6</span></a></li>
+        <li><a href="#" data-cat="Puzzle">🧩 Puzzle <span class="cnt">2</span></a></li>
+        <li><a href="#" data-cat="Arcade">👾 Arcade <span class="cnt">2</span></a></li>
+        <li><a href="#" data-cat="Action">⚡ Action <span class="cnt">2</span></a></li>
+      </ul>
+    </div>
+    <div class="ad-sb"><div class="ad-slot">Advertisement<br>300×250</div></div>
+    <div class="ad-sb" style="margin-top:16px"><div class="ad-slot" style="height:600px">Advertisement<br>160×600</div></div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="filter-row" id="filterRow">
+      <button class="pill active" data-sort="all">All</button>
+      <button class="pill" data-sort="popular">🔥 Popular</button>
+      <button class="pill" data-sort="puzzle">🧩 Puzzle</button>
+      <button class="pill" data-sort="action">⚡ Action</button>
+    </div>
+    <div class="section-head"><h2>🎮 All Games</h2></div>
+    <div class="grid" id="gameGrid">
+        <a class="card" href="https://diddy1232.github.io/2048/" target="_blank" rel="noopener" data-cat="Puzzle">
+          <div class="thumb" style="background:linear-gradient(135deg,#f59e0b,#d97706)">
+            <span class="emoji">🔢</span>
+            <span class="play-overlay">▶ Play</span>
+          </div>
+          <div class="info">
+            <div class="top-row">
+              <span class="title">2048</span>
+              <span class="cat">Puzzle</span>
+            </div>
+            <p class="desc">Combine tiles to reach 2048</p>
+          </div>
+        </a>
+        <a class="card" href="https://diddy1232.github.io/pacman/" target="_blank" rel="noopener" data-cat="Arcade">
+          <div class="thumb" style="background:linear-gradient(135deg,#eab308,#ca8a04)">
+            <span class="emoji">🟡</span>
+            <span class="play-overlay">▶ Play</span>
+          </div>
+          <div class="info">
+            <div class="top-row">
+              <span class="title">Pac-Man</span>
+              <span class="cat">Arcade</span>
+            </div>
+            <p class="desc">Classic maze game — eat dots, dodge ghosts</p>
+          </div>
+        </a>
+        <a class="card" href="https://diddy1232.github.io/javascript-tetris/" target="_blank" rel="noopener" data-cat="Puzzle">
+          <div class="thumb" style="background:linear-gradient(135deg,#3b82f6,#1d4ed8)">
+            <span class="emoji">🟦</span>
+            <span class="play-overlay">▶ Play</span>
+          </div>
+          <div class="info">
+            <div class="top-row">
+              <span class="title">Tetris</span>
+              <span class="cat">Puzzle</span>
+            </div>
+            <p class="desc">Stack falling tetrominoes to clear lines</p>
+          </div>
+        </a>
+        <a class="card" href="https://diddy1232.github.io/floppybird/" target="_blank" rel="noopener" data-cat="Action">
+          <div class="thumb" style="background:linear-gradient(135deg,#22c55e,#16a34a)">
+            <span class="emoji">🐦</span>
+            <span class="play-overlay">▶ Play</span>
+          </div>
+          <div class="info">
+            <div class="top-row">
+              <span class="title">Flappy Bird</span>
+              <span class="cat">Action</span>
+            </div>
+            <p class="desc">Tap to fly — don't hit the pipes!</p>
+          </div>
+        </a></div>
+
+    <div class="ad-mid"><div class="ad-slot">Advertisement — 728×90</div></div>
+
+    <div class="section-head"><h2>🔥 Popular Right Now</h2></div>
+    <div class="grid" id="gameGrid2">
+        <a class="card" href="https://diddy1232.github.io/2048/" target="_blank" rel="noopener" data-cat="Puzzle">
+          <div class="thumb" style="background:linear-gradient(135deg,#f59e0b,#d97706)">
+            <span class="emoji">🔢</span>
+            <span class="play-overlay">▶ Play</span>
+          </div>
+          <div class="info">
+            <div class="top-row">
+              <span class="title">2048</span>
+              <span class="cat">Puzzle</span>
+            </div>
+            <p class="desc">Combine tiles to reach 2048</p>
+          </div>
+        </a>
+        <a class="card" href="https://diddy1232.github.io/pacman/" target="_blank" rel="noopener" data-cat="Arcade">
+          <div class="thumb" style="background:linear-gradient(135deg,#eab308,#ca8a04)">
+            <span class="emoji">🟡</span>
+            <span class="play-overlay">▶ Play</span>
+          </div>
+          <div class="info">
+            <div class="top-row">
+              <span class="title">Pac-Man</span>
+              <span class="cat">Arcade</span>
+            </div>
+            <p class="desc">Classic maze game — eat dots, dodge ghosts</p>
+          </div>
+        </a>
+        <a class="card" href="https://diddy1232.github.io/javascript-tetris/" target="_blank" rel="noopener" data-cat="Puzzle">
+          <div class="thumb" style="background:linear-gradient(135deg,#3b82f6,#1d4ed8)">
+            <span class="emoji">🟦</span>
+            <span class="play-overlay">▶ Play</span>
+          </div>
+          <div class="info">
+            <div class="top-row">
+              <span class="title">Tetris</span>
+              <span class="cat">Puzzle</span>
+            </div>
+            <p class="desc">Stack falling tetrominoes to clear lines</p>
+          </div>
+        </a>
+        <a class="card" href="https://diddy1232.github.io/floppybird/" target="_blank" rel="noopener" data-cat="Action">
+          <div class="thumb" style="background:linear-gradient(135deg,#22c55e,#16a34a)">
+            <span class="emoji">🐦</span>
+            <span class="play-overlay">▶ Play</span>
+          </div>
+          <div class="info">
+            <div class="top-row">
+              <span class="title">Flappy Bird</span>
+              <span class="cat">Action</span>
+            </div>
+            <p class="desc">Tap to fly — don't hit the pipes!</p>
+          </div>
+        </a></div>
+  </main>
+
+  <!-- RAIL -->
+  <aside class="rail">
+    <div class="ad-rail"><div class="ad-slot">Advertisement<br>300×250</div></div>
+    <div class="rail-box">
+      <h3>🏆 Top Picks</h3>
+      <ul class="popular-list">
+        <li>
+          <span class="pop-rank">1</span>
+          <div class="pop-thumb" style="background:linear-gradient(135deg,#f59e0b,#d97706)">🔢</div>
+          <div class="pop-info"><div class="pop-title">2048</div><div class="pop-cat">Puzzle</div></div>
+        </li>
+        <li>
+          <span class="pop-rank">2</span>
+          <div class="pop-thumb" style="background:linear-gradient(135deg,#eab308,#ca8a04)">🟡</div>
+          <div class="pop-info"><div class="pop-title">Pac-Man</div><div class="pop-cat">Arcade</div></div>
+        </li>
+        <li>
+          <span class="pop-rank">3</span>
+          <div class="pop-thumb" style="background:linear-gradient(135deg,#3b82f6,#1d4ed8)">🟦</div>
+          <div class="pop-info"><div class="pop-title">Tetris</div><div class="pop-cat">Puzzle</div></div>
+        </li>
+        <li>
+          <span class="pop-rank">4</span>
+          <div class="pop-thumb" style="background:linear-gradient(135deg,#22c55e,#16a34a)">🐦</div>
+          <div class="pop-info"><div class="pop-title">Flappy Bird</div><div class="pop-cat">Action</div></div>
+        </li></ul>
+    </div>
+    <div class="ad-rail2"><div class="ad-slot">Advertisement<br>300×600</div></div>
+  </aside>
+</div>
+
+<footer>
+  <div class="footer-ad"><div class="ad-slot" style="border-color:#1e293b;background:#1a2535">Advertisement — 728×90</div></div>
+  <div class="footer-inner">
+    <div class="footer-col"><h4>123Unblocked</h4><ul><li><a href="#">About</a></li><li><a href="#">Contact</a></li><li><a href="#">Submit a Game</a></li><li><a href="#">Advertise With Us</a></li></ul></div>
+    <div class="footer-col"><h4>Games</h4><ul><li><a href="#">Puzzle</a></li><li><a href="#">Arcade</a></li><li><a href="#">Action</a></li><li><a href="#">All Games</a></li></ul></div>
+    <div class="footer-col"><h4>Info</h4><ul><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li><li><a href="#">DMCA</a></li><li><a href="#">Cookie Policy</a></li></ul></div>
+    <div class="footer-col"><h4>About Site</h4><ul><li><a href="#">All games self-hosted</a></li><li><a href="#">No downloads needed</a></li><li><a href="#">Works on any device</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>© 2025 123Unblocked — Games hosted via GitHub Pages</span><span>🎮 4 Free Games</span></div>
+</footer>
+
+<script>
+document.getElementById('q').addEventListener('input', function() {
+  const q = this.value.toLowerCase();
+  document.querySelectorAll('.card').forEach(c => {
+    const t = c.querySelector('.title').textContent.toLowerCase();
+    const d = c.querySelector('.desc').textContent.toLowerCase();
+    c.classList.toggle('hidden', q && !t.includes(q) && !d.includes(q));
+  });
+});
+document.getElementById('catList').addEventListener('click', e => {
+  const a = e.target.closest('[data-cat]'); if (!a) return; e.preventDefault();
+  document.querySelectorAll('[data-cat]').forEach(el => el.classList.remove('active'));
+  a.classList.add('active');
+  const cat = a.dataset.cat;
+  document.querySelectorAll('.card').forEach(c => {
+    c.classList.toggle('hidden', cat !== 'all' && c.dataset.cat !== cat);
+  });
+});
+</script>
+</body>
+</html>
